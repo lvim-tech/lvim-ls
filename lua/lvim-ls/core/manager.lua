@@ -73,6 +73,13 @@ end
 --- Returns true when `bufnr` is a valid buffer backed by a file on disk.
 ---@param bufnr integer
 ---@return boolean
+--- A Neovim embedded as the lvim-fuzzy preview (it sets g:lvim_fuzzy_preview) only SHOWS files while the
+--- finder moves: starting language servers there would spin one up per previewed file for nothing.
+---@return boolean
+local function preview_instance()
+    return vim.g.lvim_fuzzy_preview ~= nil
+end
+
 local function is_real_file_buffer(bufnr)
     if not bufnr or not vim.api.nvim_buf_is_valid(bufnr) then
         return false
@@ -453,6 +460,9 @@ end
 ---@param bufnr       integer
 ---@return integer|nil  Client id on success
 M.ensure_lsp_for_buffer = function(server_name, bufnr)
+    if preview_instance() then
+        return nil
+    end
     if not is_real_file_buffer(bufnr) then
         return nil
     end
@@ -554,6 +564,9 @@ end
 M._root_pattern = root_pattern
 
 M._start_server_for_buffer = function(server_name, bufnr, mod)
+    if preview_instance() then
+        return nil
+    end
     if not is_real_file_buffer(bufnr) then
         return nil
     end
@@ -834,6 +847,9 @@ end
 ---@param force       boolean
 ---@return integer|nil
 M.start_language_server = function(server_name, force)
+    if preview_instance() then
+        return nil
+    end
     if state.installation_in_progress then
         return nil
     end
