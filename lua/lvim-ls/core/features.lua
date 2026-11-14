@@ -285,6 +285,10 @@ local function apply_inlay_hints(client, bufnr, root)
         return
     end
     vim.schedule(function()
+        -- the buffer may be gone by the time this runs (wiped right after attaching, e.g. a preview)
+        if not vim.api.nvim_buf_is_valid(bufnr) then
+            return
+        end
         local effective = ih_global
         if root then
             effective = project.get_feature(root, "inlay_hints", ih_global)
