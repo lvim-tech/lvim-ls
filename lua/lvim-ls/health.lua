@@ -1,13 +1,11 @@
 -- lvim-ls: :checkhealth lvim-ls
 --
 -- Checks the pieces the LSP ENGINE needs: built-in vim.lsp, the lvim-pkg data hub
--- (soft dependency — used for install-state checks and the requirement provider),
+-- (optional — used for install-state checks and the requirement provider),
 -- the EFM aggregator binary, the Mason bin directory where tool presence is probed,
 -- and the engine config shape. UI is lvim-lsp's concern (see :checkhealth lvim-lsp).
 --
 ---@module "lvim-ls.health"
-
-local state = require("lvim-ls.state")
 
 local M = {}
 
@@ -24,7 +22,15 @@ function M.check()
         h.error("Neovim >= 0.12 with built-in vim.lsp is required")
     end
 
-    -- ── lvim-pkg (soft dependency) ────────────────────────────────────────────
+    -- ── lvim-utils (required) ─────────────────────────────────────────────────
+    local ok_utils = pcall(require, "lvim-utils.utils")
+    if ok_utils then
+        h.ok("lvim-utils found")
+    else
+        h.error("lvim-utils not found — it is required (install lvim-tech/lvim-utils)")
+    end
+
+    -- ── lvim-pkg (optional) ────────────────────────────────────────────
     local ok_pkg, pkg = pcall(require, "lvim-pkg")
     if ok_pkg and type(pkg.is_installed) == "function" then
         h.ok("lvim-pkg found (install-state checks + the unified install prompt)")
@@ -45,6 +51,12 @@ function M.check()
     else
         h.info("Mason bin dir not present yet (created when the first tool is installed)")
     end
+
+    -- The engine state below requires lvim-utils.
+    if not ok_utils then
+        return
+    end
+    local state = require("lvim-ls.state")
 
     -- ── config shape ──────────────────────────────────────────────────────────
     local cfg = state.config or {}

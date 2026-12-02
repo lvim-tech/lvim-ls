@@ -44,7 +44,8 @@ and is normally installed as its dependency — you do not configure it directly
 `lvim-lsp`. The methods below install the engine (and its dependencies); the
 options are passed via `lvim-lsp.setup`.
 
-Requires Neovim >= 0.10.
+Requires Neovim >= 0.10 and [lvim-utils](https://github.com/lvim-tech/lvim-utils). Optional: [lvim-pkg](https://github.com/lvim-tech/lvim-pkg) (install-state
+checks and the install prompt), [lvim-dap](https://github.com/lvim-tech/lvim-dap) (DAP adapter registration).
 
 ### lvim-installer (recommended)
 
@@ -61,12 +62,16 @@ plugin manager is needed. `lvim-ls` is pulled in automatically as a dependency o
 
 ### Native (vim.pack)
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
+
 ```lua
 -- In your init.lua, after the plugin is on the runtimepath. No setup() — the
 -- engine is driven by lvim-lsp; require its modules directly when embedding it.
 vim.pack.add({
-    { src = "https://github.com/lvim-tech/lvim-pkg" },
+    { src = "https://github.com/lvim-tech/lvim-utils" },
     { src = "https://github.com/lvim-tech/lvim-ls" },
+    -- optional: { src = "https://github.com/lvim-tech/lvim-pkg" },
 })
 ```
 

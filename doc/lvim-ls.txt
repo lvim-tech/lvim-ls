@@ -50,7 +50,11 @@ No global namespace is touched: every module reads and writes through
 3. INSTALLATION                                       *lvim-ls-installation*
 
 lvim-ls is the engine behind lvim-lsp and is normally installed as its
-dependency — you do not configure it directly. Requires Neovim >= 0.10.
+dependency — you do not configure it directly. Requires Neovim >= 0.10 and
+lvim-utils. Optional: lvim-pkg (install-state checks and the install prompt),
+lvim-dap (DAP adapter registration).
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
 
 lvim-installer (recommended) — install / update / pin it from the Plugins tab of
 the LVIM package manager, which installs through Neovim's built-in vim.pack: >vim
