@@ -135,8 +135,7 @@ local function bind_codelens_click(bufnr)
         -- (`return "<2-LeftMouse>"`) then runs nvim's NATIVE double-click, which selects the WORD under the
         -- pointer, i.e. inside the panel. Any mouse map that can fall through must first ask the mouse layer
         -- whether the pointer is over a panel.
-        local ok, mouse = pcall(require, "lvim-utils.mouse")
-        if ok and mouse.should_swallow() then
+        if require("lvim-utils.mouse").should_swallow() then
             return ""
         end
         if not state.config.code_lens.enabled then

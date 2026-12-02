@@ -25,7 +25,7 @@
 ---@field not_in_registry     table<string, boolean>
 
 local config = require("lvim-ls.config")
-local ok_utils, utils = pcall(require, "lvim-utils.utils")
+local utils = require("lvim-utils.utils")
 
 local M = {}
 
@@ -164,18 +164,11 @@ local function validate_languages(languages)
 end
 
 --- Merge user config into the live config IN PLACE and refresh derived caches.
---- Uses lvim-utils.utils.merge (clean array replace); falls back to an in-place
---- tbl_deep_extend copy-back only when lvim-utils is unavailable, so the re-export
---- and every require("lvim-ls.config") reader keep pointing at the same live table.
+--- Uses lvim-utils.utils.merge (clean array replace), so the re-export and every
+--- require("lvim-ls.config") reader keep pointing at the same live table.
 ---@param user_config LvimLspConfig
 function M.configure(user_config)
-    if ok_utils and utils.merge then
-        utils.merge(config, user_config or {})
-    elseif user_config then
-        for k, v in pairs(vim.tbl_deep_extend("force", config, user_config)) do
-            config[k] = v
-        end
-    end
+    utils.merge(config, user_config or {})
     M.bin_aliases = build_bin_aliases(config.languages)
     -- Re-point the back-compat runtime refs — `efm.filetypes` is an array the merge may have replaced.
     M.languages = config.languages or {}
