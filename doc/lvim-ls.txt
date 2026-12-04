@@ -26,7 +26,7 @@ missing", while lvim-lsp decides how to show it and lvim-pkg / lvim-installer
 decide how to install it.
 
 No global namespace is touched: every module reads and writes through
-|lvim-ls.state|, so the engine stays side-effect free and testable.
+`lvim-ls.state`, so the engine stays side-effect free and testable.
 
 ==============================================================================
 2. ARCHITECTURE                                       *lvim-ls-architecture*
@@ -65,7 +65,7 @@ the LVIM package manager, which installs through Neovim's built-in vim.pack: >vi
 
 lvim-ls is a LIBRARY, not a standalone plugin — there is no `setup()` here. It
 is required and configured through lvim-lsp, whose `setup(opts)` merges the
-engine (data) options into |lvim-ls.state|.config while the UI options stay in
+engine (data) options into `lvim-ls.state`.config while the UI options stay in
 lvim-lsp. Consumers require the engine modules directly: >lua
   local manager = require("lvim-ls.core.manager")
   local servers = manager.get_compatible_lsp_for_ft("go")
